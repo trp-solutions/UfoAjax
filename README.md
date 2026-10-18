@@ -1,4 +1,4 @@
-# ufo-ajax
+# UfoAjax
 
 # Live updates with WebSocket
 

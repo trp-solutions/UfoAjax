@@ -1,9 +1,10 @@
 <?php
 /*
 UfoAjax is licensed under the Apache License 2.0 license
-https://github.com/TRP-Solutions/ufo-ajax/blob/master/LICENSE
+https://github.com/trp-solutions/UfoAjax/blob/main/LICENSE
 */
 declare(strict_types=1);
+namespace TRP\UfoAjax;
 
 class Ufo {
 	public static function get_clean(){

@@ -1,49 +1,36 @@
 <?php
+/*
+UfoAjax is licensed under the Apache License 2.0 license
+https://github.com/trp-solutions/UfoAjax/blob/main/LICENSE
+*/
+declare(strict_types=1);
+require_once __DIR__ . '/../header.php';
 
-require "header.php";
+$body = head('Socket','./site.js');
+$body->at(['onload' => "Ufo.get('main','load.script.php');"]);
 
-$body = head("Socket sample");
+$center = $body->el('center');
 
-$main = $body->el('div')->at([
-	'id'=>'main',
-]);
-
-$body->at([
-	'onload' => "Ufo.get('main','load.script.php');"
-]);
-
-
-$container = $main->container();
-$row = $container->row();
-$col = $row->col('col-md-6','offset-md-3','mt-5');
-
-$form = $col->form()->at([
+$form = $center->el('form',[
 	'id' => 'sampleform',
-	'onsubmit' => "Ufo.post('main','form.script.php','sampleform'); return false;"
+	'onsubmit' => "Ufo.post('main','form.script.php','sampleform'); return false;",
 ]);
 
-$form->form_group()
-	->input('text')
-	->at([
-		'name'=>'text',
-		'id'=>'text',
-		'placeholder'=>'Text',
-		'required'
-	]);
+$form->el('textarea',['id'=>'message','cols'=>100,'rows'=>20,'disabled']);
+$form->el('br');
 
-$form->form_group()
-	->input('username')
-	->at([
-		'name'=>'username',
-		'id'=>'username',
-		'placeholder'=>'Username',
-		'required'
-	]);
-
-
-$form->button('Send')->at([
-	'type'=>'submit',
-	'class'=>'btn btn-primary mt-3'
+$form->el('input',[
+	'name'=>'username',
+	'id'=>'username',
+	'placeholder'=>'Username',
+	'required',
 ]);
 
-$form->el('div')->at(['id'=>'message','class'=>'mt-3']);
+$form->el('input',[
+	'name'=>'text',
+	'id'=>'text',
+	'placeholder'=>'Text',
+	'required',
+]);
+
+$form->el('button',['type'=>'submit'])->te('Send');

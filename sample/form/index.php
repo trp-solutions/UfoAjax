@@ -1,48 +1,44 @@
 <?php
 /*
 UfoAjax is licensed under the Apache License 2.0 license
-https://github.com/TRP-Solutions/ufo-ajax/blob/master/LICENSE
+https://github.com/trp-solutions/UfoAjax/blob/main/LICENSE
 */
+declare(strict_types=1);
+require_once __DIR__ . '/../header.php';
 
-require "header.php";
+$body = head('Form');
+$center = $body->el('center');
 
-$body = head("Form sample");
-
-$body->el('div')->at(['id'=>'main']);
-
-$container = $body->container();
-$row = $container->row();
-$col = $row->col('col-md-6','offset-md-3','mt-5');
-
-$form = $col->form()->at([
+$form = $center->el('form')->at([
 	'id' => 'sampleform',
-	'onsubmit' => "Ufo.post('main','form.script.php','sampleform'); return false;"
+	'onsubmit' => "Ufo.post('main','form.script.php','sampleform'); return false;",
 ]);
 
-$form->el('h4')->te("sample form");
+$form->el('input',[
+	'name'=>'email',
+	'id'=>'email',
+	'placeholder'=>'Username',
+	'required',
+]);
 
-$form->form_group()
-	->input('email')
-	->at([
-		'name'=>'email',
-		'id'=>'email',
-		'placeholder'=>'Email',
-		'required'
-	]);
+$form->el('br');
 
-$form->form_group()
-	->password('password')
-	->at([
-		'name'=>'password',
-		'id'=>'password',
-		'placeholder'=>'Password',
-		'required'
-	]);
+$form->el('input',[
+	'type'=>'password', 
+	'name'=>'password',
+	'id'=>'password',
+	'placeholder'=>'Password',
+	'required',
+]);
+
+$form->el('br');
 
 // error message
-$form->el('div')->at(['id'=>'message','class'=>'mt-3']);
+$form->el('span',['id'=>'message']);
 
-$form->button('Login')->at([
+$form->el('br');
+
+$form->el('button')->te('Login')->at([
 	'type'=>'submit',
 	'class'=>'btn btn-primary mt-3'
 ]);

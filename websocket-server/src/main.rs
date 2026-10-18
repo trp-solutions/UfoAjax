@@ -1,3 +1,7 @@
+/*
+UfoAjax is licensed under the Apache License 2.0 license
+https://github.com/trp-solutions/UfoAjax/blob/main/LICENSE
+*/
 use config::Config;
 use env_logger;
 use futures::{FutureExt, StreamExt};
