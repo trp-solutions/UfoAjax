@@ -17,7 +17,7 @@ $form = $center->el('form')->at([
 $form->el('input',[
 	'name'=>'email',
 	'id'=>'email',
-	'placeholder'=>'Username',
+	'placeholder'=>'Username (test)',
 	'required',
 ]);
 
@@ -27,7 +27,7 @@ $form->el('input',[
 	'type'=>'password', 
 	'name'=>'password',
 	'id'=>'password',
-	'placeholder'=>'Password',
+	'placeholder'=>'Password (test)',
 	'required',
 ]);
 
