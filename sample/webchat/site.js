@@ -4,7 +4,7 @@ https://github.com/trp-solutions/UfoAjax/blob/main/LICENSE
 */
 
 Ufo.websocket_callback("chat", function(msg) {
-	var d = new Date();
+	const d = new Date();
 	const box = document.getElementById("message");
 	box.textContent += d.getHours()+":"+d.getMinutes()+" "+msg+"\n";
 });
