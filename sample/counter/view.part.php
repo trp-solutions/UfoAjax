@@ -6,6 +6,8 @@ https://github.com/trp-solutions/UfoAjax/blob/main/LICENSE
 declare(strict_types=1);
 require_once __DIR__ . '/../header.php';
 
+trigger_error('Errors go to console');
+
 session_start();
 
 $doc = new \TRP\HealDocument\HealDocument();
